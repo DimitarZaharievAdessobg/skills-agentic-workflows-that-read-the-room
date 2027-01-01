@@ -18,6 +18,7 @@ network:
   allowed:
     - github.blog
     - github.com
+    - awesome-copilot.github.com
 tools:
   edit: true
   web-fetch:
@@ -35,15 +36,17 @@ safe-outputs:
 # Update GitHub Info for Mona
 
 Read `notes/mona-notes.md` and the current `site/content/github-info.md` before drafting.
-Fetch both official sources with the web-fetch tool:
+Fetch all three sources with the web-fetch tool:
 
 - https://github.blog/latest/
 - https://github.blog/changelog/
+- https://awesome-copilot.github.com/workflows/
 
 Select only recent, verified information that helps developers learn GitHub faster.
 Keep the page concise and practical, preserve useful existing content, and cite each
-addition with a link to its specific GitHub Blog or Changelog source. Do not invent
-details or make unrelated edits. Change only `site/content/github-info.md`.
+addition with a link to its specific GitHub Blog, Changelog, or Awesome Copilot
+workflows source. Do not invent details or make unrelated edits. Change only
+`site/content/github-info.md`.
 
 If either required source or the target file cannot be read, report the run as
 incomplete and do not propose a change. If there is no clearly useful new information
