@@ -11,11 +11,9 @@ permissions:
   issues: read
   pull-requests: read
 strict: true
-model-routing: false
 engine:
   id: copilot
   copilot-sdk: true
-  args: ["--allow-all-urls"]
 network:
   allowed:
     - github.blog
@@ -23,7 +21,7 @@ network:
     - awesome-copilot.github.com
 tools:
   edit: true
-  bash: [curl]
+  web-fetch:
 safe-outputs:
   create-pull-request:
     title-prefix: "[github-info] "
@@ -38,17 +36,12 @@ safe-outputs:
 # Update GitHub Info for Mona
 
 Read `notes/mona-notes.md` and the current `site/content/github-info.md` before drafting.
-Fetch all three sources with `curl` in the shell. Copilot's native web-fetch tool is
-unavailable while its API proxy is enabled. AWF's firewall still restricts network
-access to the hosts listed in `network.allowed`.
 
-Run these commands separately:
+Use the web-fetch tool to retrieve each of these sources:
 
-```sh
-curl --fail --location --silent --show-error https://github.blog/latest/
-curl --fail --location --silent --show-error https://github.blog/changelog/
-curl --fail --location --silent --show-error https://awesome-copilot.github.com/workflows/
-```
+- https://github.blog/latest/
+- https://github.blog/changelog/
+- https://awesome-copilot.github.com/workflows/
 
 Select only recent, verified information that helps developers learn GitHub faster.
 Keep the page concise and practical, preserve useful existing content, and cite each
